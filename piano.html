@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<meta charset="UTF-8">
+<title>Professional Virtual Piano</title>
+<style>
+.logo{
+    font-family: 'Brush Script MT', cursive;
+    font-size:60px;
+    color:#f6ce93;
+}
+body{
+    margin:0;
+    font-family:Segoe UI, Arial;
+    text-align:center;
+    font-size :20px;
+    background:url(bg3.jpeg);
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:30px;
+    font-size:36px;
+}
+
+p{
+    opacity:0.8;
+}
+
+.piano{
+    position:relative;
+    width:1300px;
+    margin:50px auto;
+    display:flex;
+}
+
+.white.active{
+    background:#e3e3e3;
+    transform:scale(0.98);
+}
+.black{
+    width:55px;
+    height:200px;
+    background:black;
+    position:absolute;
+    top:0;
+    z-index:2;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    color:white;
+    font-size:14px;
+   
+}
+.white{
+width:90px;
+height:320px;
+background:white;
+top:0;
+z-index:2;
+border:1px solid #333;
+display:flex;
+align-items:flex-end;
+justify-content:center;
+color:black;
+font-size:22px;
+font-weight:bold;
+
+}
+
+.black.active{
+    background:#444;
+    transform:scale(0.95);
+}
+
+#b1{left:60px;}
+#b2{left:140px;}
+#b3{left:300px;}
+#b4{left:380px;}
+#b5{left:460px;}
+
+#b6{left:600px;}
+#b7{left:680px;}
+#b8{left:840px;}
+#b9{left:920px;}
+#b10{left:1000px;}
+.footer{
+    margin-top:40px;
+    opacity:0.7;
+    font-size:20px;
+}
+button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    background:#f1c40f;
+    cursor:pointer;
+    border-radius:5px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="logo"> SwarSadhana</div>
+<p>Piano keys & Equivalent Harmonium Keys :-<br>"Q"=="Sa","W"=="Re","E"=="Ga","R"=="Ma","T"=="Pa","Y"=="Dha","U"=="Ni","I"=="Sa"<br>,
+"O"=="Re","P"=="Ga","["="Ma","]"=="Pa","A"=="Dha","S"=="Ni" ,"D"=="undefine"</p>
+<button onclick="setMode('piano')">🎹 Piano</button>
+<button onclick="setMode('harmonium')">🪗 Harmonium</button>
+
+<div class="piano">
+                  <!-- WHITE KEYS -->
+    <div class="white" id="k1" onclick="playNote(130.8, 'k1')">Q</div>
+    <div class="white" id="k2" onclick="playNote(146.8, 'k2')">W</div>
+    <div class="white" id="k3" onclick="playNote(164.8, 'k3')">E</div>
+    <div class="white" id="k4" onclick="playNote(174.6, 'k4')">R</div>
+    <div class="white" id="k5" onclick="playNote(196.0, 'k5')">T</div>
+    <div class="white" id="k6" onclick="playNote(220.0, 'k6')">Y</div>
+    <div class="white" id="k7" onclick="playNote(246.9, 'k7')">U</div>
+    <div class="white" id="k8" onclick="playNote(261.6, 'k8')">I</div>
+    <div class="white" id="k9" onclick="playNote(293.7, 'k9')">O</div>
+    <div class="white" id="k10" onclick="playNote(329.6, 'k10')">P</div>
+    <div class="white" id="k11" onclick="playNote(349.2, 'k11')">[</div>
+    <div class="white" id="k12" onclick="playNote(392.0, 'k12')">]</div>
+    <div class="white" id="k13" onclick="playNote(440.0, 'k13')">A</div>
+    <div class="white" id="k14" onclick="playNote(493.9, 'k14')">S</div>
+    <div class="white" id="k15" onclick="playNote(523.2, 'k15')">D</div>
+
+                    <!-- BLACK KEYS -->
+    <div class="black" id="b1" onclick="playNote(138.6, 'b1')">1</div>
+    <div class="black" id="b2" onclick="playNote(155.6, 'b2')">2</div>
+    <div class="black" id="b3" onclick="playNote(185.0, 'b3')">3</div>
+    <div class="black" id="b4" onclick="playNote(207.7, 'b4')">4</div>
+    <div class="black" id="b5" onclick="playNote(233.1, 'b5')">5</div>
+    <div class="black" id="b6" onclick="playNote(277.2, 'b6')">6</div>
+    <div class="black" id="b7" onclick="playNote(311.1, 'b7')">7</div>
+    <div class="black" id="b8" onclick="playNote(369.9, 'b8')">8</div>
+    <div class="black" id="b9" onclick="playNote(415.3, 'b9')">9</div>
+    <div class="black" id="b10" onclick="playNote(466.1, 'b10')">0</div>
+
+</div>
+<div class="footer">
+Virtual Piano • Web Audio API Demo
+</div>
+<script>
+    let pianoKeys = ["Q","W","E","R","T","Y","U","I","O","P","[","]","A","S","D"];
+    let harmoniumKeys = ["Sa","Re","Ga","Ma","Pa","Dha","Ni","Sa","Re","Ga","Ma","Pa","Dha","Ni","Sa"];
+    let currentMode = "piano";
+
+function setMode(mode){
+    currentMode = mode;
+    alert("Switched to " + mode + " mode");
+    let keys = document.querySelectorAll(".white");
+
+keys.forEach((key, index)=>{
+
+    if(mode === "piano"){
+        key.innerText = pianoKeys[index];
+    }
+
+    else if(mode === "harmonium"){
+        key.innerText = harmoniumKeys[index];
+    }
+
+});
+}
+const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+function playNote(freq, keyId){
+
+let osc = audioContext.createOscillator();
+let gain = audioContext.createGain();
+
+osc.connect(gain);
+gain.connect(audioContext.destination);
+
+osc.frequency.value = freq;
+
+// 🎵 Change sound based on mode
+if(currentMode === "piano"){
+    osc.type = "sine";
+    gain.gain.setValueAtTime(1, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + 1
+    );
+}
+
+else if(currentMode === "harmonium"){
+    osc.type = "sawtooth"; // harmonium-like
+    gain.gain.setValueAtTime(0.5, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + 2.5
+    );
+}
+
+osc.start();
+
+// highlight key
+let key = document.getElementById(keyId);
+if(key){
+    key.classList.add("active");
+    setTimeout(()=> key.classList.remove("active"),150);
+}
+}
+document.addEventListener("keydown", function(e){
+
+// convert to lowercase (so case doesn’t matter)
+let key = e.key.toLowerCase();
+
+// WHITE KEYS
+if(key=="q") playNote(130.8, "k1");
+if(key=="w") playNote(146.8, "k2");
+if(key=="e") playNote(164.8, "k3");
+if(key=="r") playNote(174.6, "k4");
+if(key=="t") playNote(196.0, "k5");
+if(key=="y") playNote(220.0, "k6");
+if(key=="u") playNote(246.9, "k7");
+if(key=="i") playNote(261.6, "k8");
+if(key=="o") playNote(293.7, "k9");
+if(key=="p") playNote(329.6, "k10");
+if(key=="[") playNote(349.2, "k11");
+if(key=="]") playNote(392.0, "k12");
+if(key=="a") playNote(440.0, "k13");
+if(key=="s") playNote(493.9, "k14");
+if(key=="d") playNote(523.2, "k15");
+// BLACK KEYS
+if(key=="1") playNote(138.6, "b1");
+if(key=="2") playNote(155.6, "b2");
+if(key=="3") playNote(185.0, "b3");
+if(key=="4") playNote(207.7, "b4");
+if(key=="5") playNote(233.1, "b5");
+if(key=="6") playNote(277.2, "b6");
+if(key=="7") playNote(311.1, "b7");
+if(key=="8") playNote(369.9, "b8");
+if(key=="9") playNote(415.3, "b9");
+if(key=="0") playNote(466.1, "b10");
+
+});
+
+</script>
+
+<button onclick="location.href='songnotes.html'">⬅Notes</button>
+<br><br>
+<button onclick="location.href='home.html'">⬅  Home</button>
+<br><br>
+</body>
+</html>

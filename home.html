@@ -1,0 +1,112 @@
+<!DOCTYPE html><html>
+<head>
+<title>Virtual Piano Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style-main.css"></head>
+<body>
+ 
+    <div id="loader">
+    <img src="logo.jpeg" alt="SwarSadhana Logo">
+    <br><br><p>Loading SwarSadhana...</p>
+</div>
+<nav class="navbar">
+ <div class="logo-container">
+    <img src="logo.jpeg" alt="SwarSadhana Logo" class="logo-img">
+   <!--<span class="logo-text">SwarSadhana</span></div>-->
+   
+   <div class="logo" >     🎶 Swar<span>Sadhana</span></div>
+  </div>
+</nav>
+
+<section class="hero-buttons">
+  <h1>🎶 Welcome to SwarSadhana</h1>
+  <p>Learn, Play & Master Music Online</p>
+   
+<div class="home-logo">
+    <img src="logo.jpeg" alt="SwarSadhana Logo">
+</div>
+<p class="tagline">Virtual Music Learning Platform</p>
+</section>
+<nav class="navbar">
+ <div class="logo-container">
+    <img src="logo.jpeg" alt="SwarSadhana Logo" class="logo-img">
+    <span class="logo-text">SwarSadhana</span>
+  </div>
+  
+  <ul class="nav-links">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="piano.html">Piano</a></li>
+  <li><a href="songnotes.html">Notes</a></li>
+  <li><a href="pro.html">Pro</a></li>
+  <li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<p>Select an option</p>
+<div class="container"><div class="card" onclick="location.href='piano.html'">
+<h2>🎹 Basic Piano</h2>
+<p>Play simple piano</p>
+</div>
+<div class="card" onclick="location.href='songnotes.html'">
+<h2>🎵 Notes</h2>
+<p>Learn songs</p>
+</div>
+<div class="card"  onclick="location.href='pro.html'" >
+<h2>⭐ Advanced (Pro)</h2>
+<p>Unlock premium</p>
+
+</div></div>
+
+<footer class="footer">
+
+  <div class="footer-content">
+
+    <div>
+      <h3>SwarSadhana</h3>
+      <p>Virtual Music Learning Platform</p>
+    </div><br><br>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="piano.html">Piano</a>
+      <a href="songnotes.html">Notes</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div >
+      <h4>Contact</h4>
+      <p>Email: swarsadhana@gmail.com</p>
+      <p>Phone: +91 9876543210</p><br>
+    </div>
+  </div>
+<p class="copyright">
+    © 2026 SwarSadhana | All Rights Reserved
+  </p>
+
+</footer>
+<script>
+
+function navigate(e, link){
+    e.preventDefault(); // stop instant jump
+    
+    document.body.classList.add("fade-out");
+
+    setTimeout(()=>{
+        window.location.href = link.href;
+    }, 400); // delay matches animation
+}
+
+
+window.onload = function(){
+
+setTimeout(function(){
+    document.getElementById("loader").style.display = "none";
+},2000); // 2 seconds
+
+}</script></body>
+</html>
+
+

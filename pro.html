@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pro Version</title>
+
+    <link rel="stylesheet" href="style-main.css">
+
+    <style>
+        body{
+            text-align: center;
+            color: white;
+            font-family: Arial;
+        }
+
+        .lock{
+            margin-top: 100px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background: gold;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        #proBadge{
+            display: none;
+            background: gold;
+            color: black;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="lock">
+
+    <!-- Premium Badge -->
+    <div id="proBadge">
+        ⭐ Premium User
+    </div>
+
+    <h1>🔒 Pro Feature</h1>
+    <p>This feature is locked</p>
+
+    <!-- Unlock Button -->
+    <button onclick="location.href='payment.html'">
+        Unlock for ₹99
+    </button>
+
+</div>
+
+<br><br>
+
+<button onclick="location.href='home.html'">
+    ⬅ Home
+</button>
+
+<br><br>
+
+<script>
+
+function unlock(){
+    alert("Payment Successful! (Demo)");
+    localStorage.setItem("isProUser", "true");
+    location.href = "basic.html";
+}
+
+/* Check premium access */
+if(localStorage.getItem("isProUser") !== "true"){
+    alert("Please purchase premium first!");
+    window.location.href = "payment.html";
+}
+
+/* Safe window load */
+window.onload = function(){
+
+    let badge = document.getElementById("proBadge");
+
+    if(localStorage.getItem("isProUser") === "true" && badge){
+        badge.style.display = "inline-block";
+    }
+};
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact - SwarSadhana</title>
+<link rel="stylesheet" href="style-main.css">
+
+<style>
+.container{
+    width: 500px;
+    margin: 80px auto;
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+input{
+    width: 90%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #555;
+    font-size: 16px;
+}
+
+textarea{
+    width: 90%;
+    height: 180px;   /* bigger message box */
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #555;
+    font-size: 16px;
+    resize: none;
+}
+
+button{
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: gold;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Contact Us 📞</h1>
+
+<form onsubmit="submitForm(event)">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<textarea placeholder="Your Message" required></textarea>
+
+<br><br>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+<script>
+function submitForm(e){
+    e.preventDefault();
+    alert("Message Sent Successfully 😊");
+}
+</script>
+
+<br><br>
+
+<button onclick="location.href='home.html'">⬅ Home</button>
+
+<br><br>
+
+</body>
+</html>

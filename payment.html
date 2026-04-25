@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Payment</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#111;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    width:380px;
+    margin:60px auto;
+    background:#1c1c1c;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(255,255,255,0.08);
+}
+
+h1,h2,h3{
+    margin-bottom:15px;
+}
+
+input, select{
+    width:90%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #555;
+    border-radius:8px;
+    background:#111;
+    color:white;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus, select:focus{
+    border-color:gold;
+    box-shadow:0 0 8px gold;
+}
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    background:gold;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ffcc70;
+}
+
+.section{
+    display:none;
+    margin-top:20px;
+}
+
+label{
+    font-size:14px;
+}
+
+.small-btn{
+    background:#3498db;
+    color:white;
+}
+
+.cancel-btn{
+    background:red;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>💳 Premium Payment</h1>
+    <h3>Unlock Premium Features – ₹99</h3>
+
+    <!-- Mobile Number -->
+    <div id="mobileSection">
+
+        <select id="countryCode">
+            <option value="+91">🇮🇳 +91</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+        </select>
+
+        <input
+            type="text"
+            id="mobile"
+            placeholder="Enter Mobile Number"
+            maxlength="10"
+            inputmode="numeric"
+            oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+        >
+
+        <button onclick="sendOTP()">Send OTP</button>
+    </div>
+
+    <!-- OTP -->
+    <div id="otpSection" class="section">
+        <input
+            type="text"
+            id="otp"
+            placeholder="Enter OTP"
+            maxlength="4"
+            inputmode="numeric"
+            oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+        >
+
+        <button onclick="verifyOTP()">Verify OTP</button>
+    </div>
+
+    <!-- Payment Options -->
+    <div id="paymentOptions" class="section">
+        <h3>Select Payment Method</h3>
+
+        <button onclick="showUPI()">UPI</button>
+        <button onclick="showCard()">Card</button>
+    </div>
+
+    <!-- UPI Section -->
+    <div id="upiSection" class="section">
+
+        <input
+            type="text"
+            id="upiId"
+            placeholder="Enter UPI ID (example@bank)"
+        >
+
+        <p>Amount: ₹99</p>
+
+        <button onclick="payUPI()">Pay Now</button>
+    </div>
+
+    <!-- Card Section -->
+    <div id="cardSection" class="section">
+
+        <h2>💳 Secure Card Payment</h2>
+
+        <input
+            type="text"
+            id="cardName"
+            placeholder="Card Holder Name"
+        >
+
+        <input
+            type="text"
+            id="cardNumber"
+            placeholder="xxxx-xxxx-xxxx-xxxx"
+            maxlength="19"
+            inputmode="numeric"
+            oninput="formatCard(this)"
+        >
+
+        <input
+            type="text"
+            id="expiry"
+            placeholder="MM/YY"
+            maxlength="5"
+            oninput="formatExpiry(this)"
+        >
+
+        <input
+            type="password"
+            id="cvv"
+            placeholder="CVV"
+            maxlength="3"
+            inputmode="numeric"
+            oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+        >
+
+        <label>
+            <input type="checkbox" id="saveCard">
+            Save this card securely
+        </label>
+
+        <br>
+
+        <button onclick="payCard()">Pay ₹99</button>
+    </div>
+
+    <br>
+
+    <button class="cancel-btn" onclick="resetAll()">
+        Cancel / Reset
+    </button>
+
+    <button class="small-btn" onclick="location.href='home.html'">
+        ⬅ Home
+    </button>
+
+</div>
+
+<script>
+
+// Hide all sections
+function hideAll(){
+    document.getElementById("otpSection").style.display = "none";
+    document.getElementById("paymentOptions").style.display = "none";
+    document.getElementById("upiSection").style.display = "none";
+    document.getElementById("cardSection").style.display = "none";
+}
+
+// Send OTP
+function sendOTP(){
+
+    let mobile = document.getElementById("mobile").value;
+
+    if(!/^[0-9]{10}$/.test(mobile)){
+        alert("Please enter valid 10-digit mobile number");
+        return;
+    }
+
+    alert("OTP Sent Successfully 📩\nDemo OTP: 1234");
+
+    document.getElementById("otpSection").style.display = "block";
+}
+
+// Verify OTP
+function verifyOTP(){
+
+    let otp = document.getElementById("otp").value;
+
+    if(otp !== "1234"){
+        alert("Invalid OTP");
+        return;
+    }
+
+    alert("OTP Verified Successfully ✅");
+
+    document.getElementById("paymentOptions").style.display = "block";
+}
+
+// Show UPI
+function showUPI(){
+    hideAll();
+    document.getElementById("paymentOptions").style.display = "block";
+    document.getElementById("upiSection").style.display = "block";
+}
+
+// Show Card
+function showCard(){
+    hideAll();
+    document.getElementById("paymentOptions").style.display = "block";
+    document.getElementById("cardSection").style.display = "block";
+}
+
+// UPI Payment
+function payUPI(){
+
+    let upi = document.getElementById("upiId").value.trim();
+
+    let pattern = /^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/;
+
+    if(!pattern.test(upi)){
+        alert("Please enter valid UPI ID");
+        return;
+    }
+
+    alert("Payment Successful via UPI 🎉");
+
+    window.location.href = "pro.html";
+}
+
+// Card Format
+function formatCard(input){
+
+    let value = input.value.replace(/\D/g, "");
+
+    value = value.substring(0, 16);
+
+    let formatted = value.match(/.{1,4}/g);
+
+    input.value = formatted ? formatted.join(" ") : value;
+}
+
+// Expiry Format
+function formatExpiry(input){
+
+    let value = input.value.replace(/\D/g, "");
+
+    value = value.substring(0, 4);
+
+    if(value.length >= 2){
+        value = value.substring(0,2) + "/" + value.substring(2);
+    }
+
+    input.value = value;
+}
+
+// Card Payment
+function payCard(){
+
+    let name = document.getElementById("cardName").value.trim();
+    let card = document.getElementById("cardNumber").value.replace(/\s/g,'');
+    let expiry = document.getElementById("expiry").value.trim();
+    let cvv = document.getElementById("cvv").value.trim();
+    let saveCard = document.getElementById("saveCard").checked;
+
+    if(name === ""){
+        alert("Please enter Card Holder Name");
+        return;
+    }
+
+    if(!/^[0-9]{16}$/.test(card)){
+        alert("Enter valid 16-digit Card Number");
+        return;
+    }
+
+    if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)){
+        alert("Enter valid Expiry Date (MM/YY)");
+        return;
+    }
+
+    if(!/^[0-9]{3}$/.test(cvv)){
+        alert("Enter valid 3-digit CVV");
+        return;
+    }
+
+    let last4 = card.slice(-4);
+
+    if(saveCard){
+        alert(
+            "Payment Successful 🎉\n\n" +
+            "Paid using card ending with **** " + last4 +
+            "\nYour card has been saved securely."
+        );
+    } else {
+        alert(
+            "Payment Successful 🎉\n\n" +
+            "Paid using card ending with **** " + last4
+        );
+    }
+
+    window.location.href = "pro.html";
+}
+
+// Reset
+function resetAll(){
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
